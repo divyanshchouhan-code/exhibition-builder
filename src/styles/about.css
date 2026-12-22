@@ -1,0 +1,373 @@
+
+/* PAGE HERO */
+
+/* Main Section - Keeps your existing cream background */
+.about-hero.editorial-about {
+  background-color: #F9F5F1; /* Matches second image */
+  background-image: radial-gradient(rgba(0, 0, 0, 0.02) 1px, transparent 0);
+  background-size: 24px 24px; /* Subtle texture */
+  padding: 80px 0 120px;
+  color: #1A1A1A;
+  overflow: hidden;
+}
+
+.editorial-about-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* --- Giant Editorial "About Us" --- */
+.editorial-title-wrapper {
+  margin-bottom: 60px;
+  position: relative;
+}
+
+.editorial-title {
+  font-family: 'Playfair Display', 'Didot', 'Bodoni MT', Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(6rem, 16vw, 14rem);
+  line-height: 0.78;
+  letter-spacing: -0.04em;
+  color: #1A1A1A;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.editorial-title .line-1 {
+  display: block;
+}
+
+.editorial-title .line-2 {
+  display: block;
+  margin-left: 18%; /* Creates the overlapping indent from the reference */
+}
+
+/* --- Bottom Split Content --- */
+.editorial-content {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 60px;
+  align-items: start;
+}
+
+/* Subtitle: "A culture first creative agency" */
+.editorial-subtitle {
+  font-family: 'Playfair Display', 'Didot', Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2rem, 3.5vw, 3.2rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #1A1A1A;
+  margin: 0;
+}
+
+/* Paragraphs */
+.editorial-body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #4A4A4A;
+}
+
+.editorial-body p {
+  margin-top: 0;
+  margin-bottom: 24px;
+}
+
+.editorial-body p:last-child {
+  margin-bottom: 0;
+}
+
+.editorial-body strong {
+  color: #1A1A1A;
+  font-weight: 600;
+}
+
+/* Keeps your orange accent from the 2nd image */
+.text-orange {
+  color: #FF5514;
+}
+
+@media (max-width: 900px) {
+  .editorial-content {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .editorial-title .line-2 {
+    margin-left: 10%;
+  }
+}
+
+
+/* COMPANY INTRODUCTION */
+
+.about-company {
+  background: var(--color-white);
+}
+
+.about-company-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 75px;
+  align-items: center;
+}
+
+.about-company-image {
+  height: 480px;
+  position: relative;
+}
+
+.about-company-image img,
+.why-us-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+.about-image-label {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  padding: 12px 18px;
+  border-radius: 30px;
+  background: var(--color-black);
+  color: var(--color-white);
+  font-size: 13px;
+}
+
+.about-company-content h2 {
+  margin-bottom: 20px;
+}
+
+.about-company-content > p {
+  margin-bottom: 15px;
+  line-height: 1.9;
+  font-size: 15px;
+}
+
+.about-features {
+  display: grid;
+  gap: 14px;
+  margin: 25px 0 30px;
+}
+
+.about-feature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.about-feature svg {
+  color: var(--color-orange);
+  flex-shrink: 0;
+}
+
+
+/* VISION AND MISSION */
+
+.vision-section {
+  background: var(--color-ivory);
+}
+
+.vision-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.vision-card {
+  padding: 40px;
+  border: 1px solid var(--color-beige);
+  background: var(--color-white);
+  border-radius: 20px;
+  transition: var(--transition);
+}
+
+.vision-icon {
+  width: 55px;
+  height: 55px;
+  display: grid;
+  place-items: center;
+  background: #FFF0E9;
+  color: var(--color-orange);
+  border-radius: 15px;
+  margin-bottom: 28px;
+}
+
+.vision-card h2 {
+  font-size: 28px;
+  margin-bottom: 15px;
+}
+
+.vision-card p {
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+.vision-card-dark {
+  background: var(--color-black);
+  color: var(--color-white);
+  border-color: var(--color-black);
+}
+
+.vision-card-dark .section-label {
+  color: var(--color-beige);
+}
+
+.vision-card-dark p {
+  color: #C4BBB4;
+}
+
+
+/* WHY CHOOSE US */
+
+.why-us-section {
+  background: var(--color-white);
+}
+
+.why-us-container {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  gap: 70px;
+}
+
+.why-us-content h2 {
+  margin-bottom: 20px;
+}
+
+.why-us-content > p {
+  margin-bottom: 28px;
+  line-height: 1.9;
+}
+
+.why-us-image {
+  height: 400px;
+  position: relative;
+}
+
+.why-us-badge {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  background: var(--color-white);
+  border-radius: 12px;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.why-us-badge svg {
+  color: var(--color-orange);
+}
+
+
+/* CTA */
+
+.about-cta {
+  background: var(--color-black);
+  padding: 75px 0;
+  text-align: center;
+}
+
+.about-cta h2 {
+  color: var(--color-white);
+  margin-bottom: 15px;
+}
+
+.about-cta p {
+  color: #C4BBB4;
+  margin-bottom: 25px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+  .about-company-grid,
+  .why-us-container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .about-company-image {
+    height: 380px;
+  }
+
+  .why-us-image {
+    height: 350px;
+  }
+}
+
+@media (max-width: 600px) {
+  .page-hero {
+    padding: 65px 0;
+  }
+
+  .vision-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vision-card {
+    padding: 28px;
+  }
+
+  .vision-card h2 {
+    font-size: 23px;
+  }
+
+  .about-company-image,
+  .why-us-image {
+    height: 280px;
+  }
+
+  .about-cta {
+    padding: 55px 0;
+  }
+}
+
+
+.about-company-section,
+.about-vision-section,
+.about-why-section,
+.about-cta-section {
+  overflow: hidden;
+}
+
+/* Prevent animation elements from causing horizontal overflow */
+.about-company-section,
+.about-company,
+.vision-section,
+.why-us-section,
+.about-cta {
+  overflow: hidden;
+}
+
+/* Smooth image hover */
+.about-company-image img,
+.why-us-image img {
+  transition: transform 0.5s ease;
+}
+
+.about-company-image:hover img,
+.why-us-image:hover img {
+  transform: scale(1.04);
+}
+
+/* Feature animation polish */
+.about-feature {
+  transition: transform 0.3s ease;
+}
+
+.about-feature:hover {
+  transform: translateX(6px);
+}

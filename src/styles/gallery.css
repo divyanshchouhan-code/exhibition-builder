@@ -1,0 +1,376 @@
+/* Gallery-specific adjustments */
+.editorial-gallery .section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: #1A1A1A;
+  margin-bottom: 24px;
+}
+
+.editorial-gallery .label-line {
+  display: inline-block;
+  width: 36px;
+  height: 2px;
+  background-color: #FF5514;
+}
+
+.editorial-gallery .editorial-title {
+  font-size: clamp(5rem, 14vw, 12rem);
+}
+
+.editorial-gallery .editorial-title .line-2 {
+  margin-left: 16%;
+}
+
+@media (max-width: 900px) {
+  .editorial-gallery .editorial-title .line-2 {
+    margin-left: 8%;
+  }
+}
+
+.gallery-section {
+  background: var(--color-white);
+  overflow: hidden;
+}
+
+.gallery-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 30px;
+  margin-bottom: 35px;
+}
+
+.gallery-heading h2 {
+  margin-top: 5px;
+}
+
+.gallery-heading > p {
+  max-width: 380px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* --- 3D COVERFLOW CAROUSEL --- */
+.gallery-coverflow-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 40px 20px 60px;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #1c1612;
+  box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.45);
+}
+
+.coverflow-backdrop {
+  position: absolute;
+  inset: -40px;
+  background-size: cover;
+  background-position: center;
+  filter: blur(45px) brightness(0.35) saturate(1.2);
+  transition: background-image 0.6s ease;
+  z-index: 0;
+}
+
+.coverflow-topbar {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  width: fit-content;
+  margin: 0 auto 30px;
+  padding: 8px 20px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.coverflow-nav-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.coverflow-nav-btn:hover {
+  background: #FF5514;
+  border-color: #FF5514;
+  transform: scale(1.08);
+}
+
+.coverflow-counter {
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  min-width: 70px;
+  text-align: center;
+}
+
+.coverflow-stage {
+  position: relative;
+  z-index: 10;
+  height: 480px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+
+.coverflow-card {
+  position: absolute;
+  width: 360px;
+  height: 450px;
+  border-radius: 24px;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+.coverflow-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55);
+  background: #2a211b;
+}
+
+.coverflow-card-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.coverflow-card.is-active:hover .coverflow-card-inner img {
+  transform: scale(1.08);
+}
+
+.coverflow-card-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(20, 14, 10, 0.92) 0%,
+    rgba(20, 14, 10, 0.45) 45%,
+    transparent 100%
+  );
+}
+
+.coverflow-card-content {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 28px;
+  color: #fff;
+  transform: translateZ(30px);
+}
+
+.coverflow-card-cat {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #d8c8b8;
+  margin-bottom: 10px;
+}
+
+.coverflow-card-line {
+  width: 28px;
+  height: 2px;
+  background: #FF5514;
+  margin-bottom: 12px;
+}
+
+.coverflow-card-content h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.65rem;
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 0 0 8px;
+  color: #fff;
+}
+
+.coverflow-card-desc {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.75);
+  margin: 0;
+  max-width: 280px;
+}
+
+.coverflow-card-arrow {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  transition: all 0.3s ease;
+}
+
+.coverflow-card.is-active:hover .coverflow-card-arrow {
+  background: #FF5514;
+  border-color: #FF5514;
+  transform: rotate(45deg);
+}
+
+.coverflow-dots {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.coverflow-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.coverflow-dot.active {
+  width: 26px;
+  border-radius: 999px;
+  background: #FF5514;
+}
+
+/* --- LOAD MORE BUTTON --- */
+.gallery-load-more-3d {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+  perspective: 600px;
+}
+
+.btn-outline-3d {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px 10px 26px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.btn-outline-3d:hover {
+  transform: translateY(-4px);
+  border-color: #FF5514;
+  background: #FF5514;
+  box-shadow: 0 16px 32px rgba(255, 85, 20, 0.35);
+}
+
+.btn-arrow-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #fff;
+  color: #1A1A1A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.btn-outline-3d:hover .btn-arrow-circle {
+  background: #fff;
+  color: #FF5514;
+  transform: rotate(45deg);
+}
+
+.gallery-empty {
+  text-align: center;
+  padding: 40px;
+}
+
+.gallery-cta {
+  background: var(--color-black);
+  padding: 75px 0;
+  text-align: center;
+}
+
+.gallery-cta h2 {
+  color: var(--color-white);
+  margin-bottom: 15px;
+}
+
+.gallery-cta p {
+  color: #C4BBB4;
+  margin-bottom: 25px;
+}
+
+@media (max-width: 1024px) {
+  .coverflow-stage {
+    height: 420px;
+  }
+  .coverflow-card {
+    width: 300px;
+    height: 390px;
+  }
+}
+
+@media (max-width: 640px) {
+  .gallery-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .coverflow-stage {
+    height: 380px;
+  }
+
+  .coverflow-card {
+    width: 260px;
+    height: 340px;
+  }
+
+  .coverflow-card-content h3 {
+    font-size: 1.35rem;
+  }
+
+  .gallery-cta {
+    padding: 55px 0;
+  }
+}

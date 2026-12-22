@@ -1,0 +1,201 @@
+
+.footer {
+  background: var(--color-black);
+  color: var(--color-white);
+  padding: 65px 0 25px;
+}
+
+.footer-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 35px;
+  background: #24211F;
+  border: 1px solid #383330;
+  border-radius: 20px;
+  margin-bottom: 75px;
+}
+
+.footer-cta .section-label {
+  color: var(--color-beige);
+}
+
+.footer-cta h2 {
+  font-size: clamp(1.8rem, 3.5vw, 3rem);
+  max-width: 650px;
+  margin-bottom: 12px;
+}
+
+.footer-cta p {
+  color: #C3BAB2;
+}
+
+.footer-main {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 0.8fr;
+  gap: 45px;
+  padding-bottom: 50px;
+}
+
+.footer-brand p {
+  max-width: 300px;
+  color: #B9B0A8;
+  margin-top: 18px;
+  font-size: 14px;
+}
+
+.footer-logo {
+  color: var(--color-white);
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.footer-links h3 {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.footer-links > a,
+.footer-links > p {
+  color: #B9B0A8;
+  font-size: 14px;
+  transition: var(--transition);
+}
+
+.footer-links > a:hover {
+  color: var(--color-orange);
+}
+
+.footer-links > a svg {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 5px;
+}
+
+.social-links {
+  display: flex;
+  gap: 12px;
+}
+
+.social-links a {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #514A44;
+  border-radius: 50%;
+  color: var(--color-white);
+  transition: var(--transition);
+}
+
+.social-links a:hover {
+  background: var(--color-orange);
+  border-color: var(--color-orange);
+}
+
+.social-links svg {
+  width: 18px;
+  height: 18px;
+}
+
+.footer-bottom {
+  border-top: 1px solid #39332F;
+  padding-top: 22px;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.footer-bottom p {
+  color: #AFA69E;
+  font-size: 12px;
+}
+
+@media (max-width: 900px) {
+  .footer-main {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .footer {
+    padding-top: 45px;
+  }
+
+  .footer-cta {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 25px 20px;
+    margin-bottom: 50px;
+  }
+
+  .footer-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 35px 20px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 380px) {
+  .footer-main {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ================================
+   FOOTER BRAND & LOGO
+================================ */
+.footer-brand .brand {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  margin-bottom: 18px;
+}
+
+.footer-brand .brand-logo {
+  height: 46px;
+  width: auto;
+  max-width: 220px;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* If your footer has a dark background, add a soft light backdrop pill 
+   in case the logo is dark-colored */
+.footer-brand .brand:hover .brand-logo {
+  transform: translateY(-2px);
+  opacity: 0.92;
+}
+
+/* Ensure brand paragraph spacing stays clean */
+.footer-brand p {
+  margin: 0;
+  line-height: 1.7;
+  max-width: 300px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .footer-brand .brand-logo {
+    height: 40px;
+    max-width: 180px;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-brand .brand-logo {
+    height: 36px;
+  }
+}
