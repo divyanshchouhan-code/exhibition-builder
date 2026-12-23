@@ -15,13 +15,13 @@ function Navbar() {
       <div className="container navbar-container">
 
         
-        <Link to="/" className="brand" onClick={closeMenu}>
+       <Link to="/" className="brand" onClick={closeMenu}>
         <img
-            src="/images/logobu.png"
-            alt="Builder Exhibitions Logo"
-            className="brand-logo"
+          src="https://builderexhibitions.in/wp-content/uploads/2025/08/Logo-and-stationary.cdr02-1_page-0001-300x124.jpg"
+          alt="Builder Exhibitions Logo"
+          className="brand-logo"
         />
-        </Link>
+      </Link>
         <nav className={`nav-links ${menuOpen ? "active" : ""}`}>
           <NavLink to="/" end onClick={closeMenu}>
             Home

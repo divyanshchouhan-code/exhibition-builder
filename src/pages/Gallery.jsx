@@ -42,41 +42,98 @@ function Gallery() {
 
   return (
     <>
-      {/* GALLERY HERO */}
-      <section className="page-hero gallery-hero editorial-about editorial-gallery">
-        <div className="container editorial-about-container">
-          <div className="editorial-title-wrapper">
-            <h1 className="editorial-title">
-              <span className="line-1">Our</span>
-              <span className="line-2">
-                Gallery<span className="text-orange">.</span>
-              </span>
-            </h1>
-          </div>
+     <section className="page-hero gallery-hero editorial-about editorial-gallery">
+  <div className="container editorial-about-container">
 
-          <div className="editorial-content">
-            <h2 className="editorial-subtitle">
-              A curated vision <br />
-              of <span className="text-orange">spatial storytelling</span>
-            </h2>
+    <div className="gallery-hero-split">
 
-            <div className="editorial-body">
-              <p>
-                <strong>Builder Exhibitions</strong> transforms spaces into meaningful brand
-                experiences through creativity, innovation, and thoughtful design. Our portfolio
-                showcases a diverse range of exhibition spaces crafted to engage audiences and
-                elevate brands in the global market.
-              </p>
+      {/* LEFT: Editorial Title + Copy */}
+      <div className="gallery-hero-left">
+        <div className="editorial-title-wrapper">
+          <h1 className="editorial-title">
+            <span className="line-1">Our</span>
+            <span className="line-2">
+              Gallery<span className="text-orange">.</span>
+            </span>
+          </h1>
+        </div>
 
-              <p>
-                Explore our creative work and discover exhibition spaces designed to create
-                memorable brand experiences, built with precision and an unwavering commitment
-                to excellence.
-              </p>
-            </div>
+        <div className="editorial-content editorial-content-stacked">
+          <h2 className="editorial-subtitle">
+            A curated vision <br />
+            of <span className="text-orange">spatial storytelling</span>
+          </h2>
+
+          <div className="editorial-body">
+            <p>
+              <strong>Builder Exhibitions</strong> transforms spaces into meaningful brand
+              experiences through creativity, innovation, and thoughtful design. Our portfolio
+              showcases a diverse range of exhibition spaces crafted to engage audiences and
+              elevate brands in the global market.
+            </p>
+
+            <p>
+              Explore our creative work and discover exhibition spaces designed to create
+              memorable brand experiences, built with precision and an unwavering commitment
+              to excellence.
+            </p>
           </div>
         </div>
-      </section>
+      </div>
+
+      {/* RIGHT: 3D Interactive Image */}
+      <div
+        className="gallery-hero-image-3d"
+        onMouseMove={(e) => {
+          const el = e.currentTarget;
+          const rect = el.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const cx = rect.width / 2;
+          const cy = rect.height / 2;
+
+          const rotateY = ((x - cx) / cx) * 10;
+          const rotateX = ((cy - y) / cy) * 10;
+
+          el.style.setProperty("--tilt-x", `${rotateX}deg`);
+          el.style.setProperty("--tilt-y", `${rotateY}deg`);
+          el.style.setProperty("--glare-x", `${(x / rect.width) * 100}%`);
+          el.style.setProperty("--glare-y", `${(y / rect.height) * 100}%`);
+        }}
+        onMouseLeave={(e) => {
+          const el = e.currentTarget;
+          el.style.setProperty("--tilt-x", "0deg");
+          el.style.setProperty("--tilt-y", "0deg");
+        }}
+      >
+        <div className="gallery-hero-inner-3d">
+          {/* Decorative 3D Back Plates */}
+          <div className="gallery-hero-plate plate-orange" />
+          <div className="gallery-hero-plate plate-dark" />
+
+          {/* Main Image Frame */}
+          <div className="gallery-hero-frame">
+            <img
+              src="/images/hero-gallery5.jpg"
+              alt="Builder Exhibitions Gallery"
+              loading="lazy"
+            />
+            <div className="gallery-hero-sheen" />
+            <div className="gallery-hero-glare" />
+          </div>
+
+          {/* Floating Tag */}
+          <span className="gallery-hero-floating-tag">
+            <span className="orange-dot"></span>
+            Curated Exhibition Spaces
+          </span>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
 
       {/* GALLERY CONTENT */}
       <section className="section gallery-section">

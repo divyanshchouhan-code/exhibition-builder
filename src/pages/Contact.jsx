@@ -93,50 +93,125 @@ function Contact() {
     <>
       {/* CONTACT HERO - REDESIGNED EDITORIAL STYLE */}
       <section className="page-hero contact-hero editorial-about editorial-contact">
-        <div className="container editorial-about-container">
+  <div className="container editorial-about-container">
+    <div className="contact-hero-dark-canvas">
 
+      {/* LEFT: Heading, Description & Contact Info */}
+      <div className="contact-hero-left">
+        <div className="editorial-title-wrapper">
+          <h1 className="editorial-title contact-dark-title">
+            <span className="line-1">Contact</span>
+            <span className="line-2">
+              Us<span className="text-orange">.</span>
+            </span>
+          </h1>
+        </div>
 
-          {/* Large Editorial Title */}
-          <div className="editorial-title-wrapper">
-            <h1 className="editorial-title">
-              <span className="line-1">Contact</span>
-              <span className="line-2">
-                Us<span className="text-orange">.</span>
-              </span>
-            </h1>
+        <div className="contact-hero-copy">
+          <h2 className="editorial-subtitle contact-dark-subtitle">
+            Have a project in mind? <br />
+            Let's create something{" "}
+            <span className="text-orange">extraordinary together.</span>
+          </h2>
+
+          <div className="editorial-body contact-dark-body">
+            <p>
+              <strong>Builder Exhibitions</strong> transforms spaces into meaningful brand
+              experiences through creativity, innovation, and thoughtful design. Whether you
+              have a question or a project to discuss, our team is ready to connect.
+            </p>
+
+            <p>
+              We'd love to hear from you and help bring your exhibition vision to life.
+            </p>
           </div>
+        </div>
 
-          {/* Bottom Split Content */}
-          <div className="editorial-content">
-            <h2 className="editorial-subtitle">
-              Have a project in mind? <br />
-              Let's create something{" "}
-              <span className="text-orange">extraordinary together.</span>
-            </h2>
+        {/* Bottom row: Contact quick links + breadcrumb */}
+        <div className="contact-hero-bottom-row">
+          <div className="contact-quick-links">
+            <div className="contact-quick-text">
+              <span>or contact us to</span>
+              <a href="mailto:info@builderexhibitions.in">
+                info@builderexhibitions.in
+              </a>
+            </div>
 
-            <div className="editorial-body">
-              <p>
-                <strong>Builder Exhibitions</strong> transforms spaces into meaningful brand
-                experiences through creativity, innovation, and thoughtful design. Whether you
-                have a question or a project to discuss, our team is ready to connect.
-              </p>
-
-              <p>
-                We'd love to hear from you and help bring your exhibition vision to life.
-              </p>
-
-              <div className="contact-breadcrumb-row">
-                <div className="breadcrumb">
-                  <Link to="/">Home</Link>
-                  <span>/</span>
-                  <span>Contact Us</span>
-                </div>
-              </div>
+            <div className="contact-social-pills">
+              <a href="mailto:info@builderexhibitions.in" aria-label="Email">
+                <Mail size={16} />
+              </a>
+              <a href="tel:+910000000000" aria-label="Phone">
+                <Phone size={16} />
+              </a>
+              <a href="#" aria-label="Location">
+                <MapPin size={16} />
+              </a>
             </div>
           </div>
 
+          <div className="contact-breadcrumb-row">
+            <div className="breadcrumb contact-dark-breadcrumb">
+              <Link to="/">Home</Link>
+              <span>/</span>
+              <span>Contact Us</span>
+            </div>
+          </div>
         </div>
-      </section>
+      </div>
+
+      {/* RIGHT: 3D Interactive Image (instead of form) */}
+      <div
+        className="contact-hero-image-3d"
+        onMouseMove={(e) => {
+          const el = e.currentTarget;
+          const rect = el.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const cx = rect.width / 2;
+          const cy = rect.height / 2;
+
+          const rotateY = ((x - cx) / cx) * 10;
+          const rotateX = ((cy - y) / cy) * 10;
+
+          el.style.setProperty("--tilt-x", `${rotateX}deg`);
+          el.style.setProperty("--tilt-y", `${rotateY}deg`);
+          el.style.setProperty("--glare-x", `${(x / rect.width) * 100}%`);
+          el.style.setProperty("--glare-y", `${(y / rect.height) * 100}%`);
+        }}
+        onMouseLeave={(e) => {
+          const el = e.currentTarget;
+          el.style.setProperty("--tilt-x", "0deg");
+          el.style.setProperty("--tilt-y", "0deg");
+        }}
+      >
+        <div className="contact-hero-inner-3d">
+          {/* Decorative back plates */}
+          <div className="contact-hero-plate plate-orange" />
+          <div className="contact-hero-plate plate-cream" />
+
+          {/* Main Image Frame */}
+          <div className="contact-hero-frame">
+            <img
+              src="/images/hero-gallery6.jpg"
+              alt="Builder Exhibitions Contact"
+              loading="lazy"
+            />
+            <div className="contact-hero-sheen" />
+            <div className="contact-hero-glare" />
+          </div>
+
+          {/* Floating status pill like the reference */}
+          <div className="contact-floating-pill">
+            <span className="status-dot"></span>
+            <span>Let's build your next booth</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
 
 
       {/* CONTACT CONTENT */}

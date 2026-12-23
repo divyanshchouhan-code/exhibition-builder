@@ -43,7 +43,7 @@ function Footer() {
           <div className="footer-brand">
             <Link to="/" className="brand">
               <img
-                src="/images/logobu.png"
+                src="https://builderexhibitions.in/wp-content/uploads/2025/08/Logo-and-stationary.cdr02-1_page-0001-300x124.jpg"
                 alt="Builder Exhibitions Logo"
                 className="brand-logo"
               />

@@ -37,10 +37,11 @@
 }
 
 .brand-logo {
-  width: 100px;
-  height: auto;
+  height: 48px;
+  width: auto;
   object-fit: contain;
   display: block;
+  border-radius: 6px; /* optional: softens JPG corners */
 }
 
 .nav-links {

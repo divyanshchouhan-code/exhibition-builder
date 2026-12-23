@@ -91,59 +91,120 @@ const fadeItem = {
 function About() {
   return (
     <>
-      {/* ABOUT HERO */}
+  {/* ABOUT HERO */}
+<motion.section
+  className="about-company-section about-company-split-3d"
+  variants={fadeUp}
+  initial="hidden"
+  whileInView="visible"
+  viewport={{ once: true, amount: 0.2 }}
+>
+  <div className="container editorial-about-container">
 
-      <motion.section
-        className="about-company-section"
-        variants={fadeUp}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.2 }}
+    <div className="about-split-3d-layout">
+
+      {/* LEFT: Editorial Heading + Content */}
+      <div className="about-split-3d-left">
+
+        <motion.div
+          className="editorial-title-wrapper"
+          variants={fadeUp}
+        >
+          <h1 className="editorial-title">
+            <span className="line-1">About</span>
+            <span className="line-2">Us</span>
+          </h1>
+        </motion.div>
+
+        <motion.div
+          className="editorial-content editorial-content-stacked"
+          variants={fadeUp}
+        >
+          <h2 className="editorial-subtitle">
+            A culture <br />
+            first <span className="text-orange">creative agency</span>
+          </h2>
+
+          <div className="editorial-body">
+            <p>
+              <strong>Builder Exhibitions</strong> is a creative agency
+              with a global outlook and a keen eye on the rapidly
+              evolving landscape of digital and new media channels.
+              As a boutique agency renowned for its commitment to
+              excellence in the global market and communication
+              sphere, we have established a solid expertise in
+              transforming spaces into meaningful brand experiences
+              through our unwavering passion, ongoing professional
+              development and remarkable results.
+            </p>
+
+            <p>
+              This has positioned us to provide strategic consulting
+              and communication services to brands who are seeking
+              to expand their presence in the worldwide market.
+            </p>
+          </div>
+        </motion.div>
+
+      </div>
+
+      {/* RIGHT: 3D Interactive Image */}
+      <motion.div
+        className="about-company-image-3d about-hero-image-3d"
+        initial={{ opacity: 0, x: 30, rotateY: 12 }}
+        whileInView={{ opacity: 1, x: 0, rotateY: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+        onMouseMove={(e) => {
+          const el = e.currentTarget;
+          const rect = el.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const cx = rect.width / 2;
+          const cy = rect.height / 2;
+
+          const rotateY = ((x - cx) / cx) * 10;
+          const rotateX = ((cy - y) / cy) * 10;
+
+          el.style.setProperty("--tilt-x", `${rotateX}deg`);
+          el.style.setProperty("--tilt-y", `${rotateY}deg`);
+          el.style.setProperty("--glare-x", `${(x / rect.width) * 100}%`);
+          el.style.setProperty("--glare-y", `${(y / rect.height) * 100}%`);
+        }}
+        onMouseLeave={(e) => {
+          const el = e.currentTarget;
+          el.style.setProperty("--tilt-x", "0deg");
+          el.style.setProperty("--tilt-y", "0deg");
+        }}
       >
-        <div className="container editorial-about-container">
+        <div className="about-company-inner-3d">
+          {/* Decorative 3D Back Plates */}
+          <div className="about-company-plate plate-orange" />
+          <div className="about-company-plate plate-dark" />
 
-          <motion.div
-            className="editorial-title-wrapper"
-            variants={fadeUp}
-          >
-            <h1 className="editorial-title">
-              <span className="line-1">About</span>
-              <span className="line-2">Us</span>
-            </h1>
-          </motion.div>
+          {/* Main Image Frame */}
+          <div className="about-company-frame">
+            <img
+              src="/images/hero-gallery4.jpeg"
+              alt="Builder Exhibitions creative agency"
+              loading="lazy"
+            />
+            <div className="about-company-sheen" />
+            <div className="about-company-glare" />
+          </div>
 
-          <motion.div
-            className="editorial-content"
-            variants={fadeUp}
-          >
-            <h2 className="editorial-subtitle">
-              A culture <br />
-              first <span className="text-orange">creative agency</span>
-            </h2>
-
-            <div className="editorial-body">
-              <p>
-                <strong>Builder Exhibitions</strong> is a creative agency
-                with a global outlook and a keen eye on the rapidly
-                evolving landscape of digital and new media channels.
-                As a boutique agency renowned for its commitment to
-                excellence in the global market and communication
-                sphere, we have established a solid expertise in
-                transforming spaces into meaningful brand experiences
-                through our unwavering passion, ongoing professional
-                development and remarkable results.
-              </p>
-
-              <p>
-                This has positioned us to provide strategic consulting
-                and communication services to brands who are seeking
-                to expand their presence in the worldwide market.
-              </p>
-            </div>
-          </motion.div>
-
+          {/* Floating Tag */}
+          <span className="about-company-floating-tag">
+            <span className="orange-dot"></span>
+            Crafting Spatial Stories
+          </span>
         </div>
-      </motion.section>
+      </motion.div>
+
+    </div>
+
+  </div>
+</motion.section>
 
 
       {/* COMPANY INTRODUCTION */}
